@@ -1,0 +1,27 @@
+{
+  "name": "port-analyzer",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "description": "A macOS port dashboard for inspecting running local apps, opening web ports, and safely killing stuck processes.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gghostx/port-analyzer.git"
+  },
+  "keywords": [
+    "macos",
+    "ports",
+    "lsof",
+    "process-manager",
+    "developer-tools"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "ports": "node scripts/list-ports.mjs",
+    "ports:json": "node scripts/list-ports.mjs --json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

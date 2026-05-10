@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Port Analyzer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Port Analyzer</h1>
+          <p id="scanMeta">Scanning local ports...</p>
+        </div>
+        <button id="refreshButton" class="primary" type="button">Refresh</button>
+      </header>
+
+      <section class="toolbar" aria-label="Filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Rakshak, ai_api, 8000, Docker, postgres..." />
+        </label>
+        <div class="segments" role="group" aria-label="Port type">
+          <button class="segment active" data-filter="all" type="button">All</button>
+          <button class="segment" data-filter="frontend" type="button">Frontend</button>
+          <button class="segment" data-filter="backend" type="button">Backend</button>
+          <button class="segment" data-filter="database" type="button">Database</button>
+          <button class="segment" data-filter="container" type="button">Containers</button>
+          <button class="segment" data-filter="system" type="button">System</button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Port summary">
+        <div><strong id="totalCount">0</strong><span>occupied ports</span></div>
+        <div><strong id="projectCount">0</strong><span>running apps</span></div>
+        <div><strong id="dangerCount">0</strong><span>system ports</span></div>
+      </section>
+
+      <section class="dashboard" aria-label="Running apps">
+        <div id="appsGrid" class="appsGrid"></div>
+        <div id="emptyState" class="empty" hidden>No matching ports.</div>
+      </section>
+    </main>
+
+    <dialog id="killDialog">
+      <form method="dialog">
+        <h2>Kill process?</h2>
+        <p id="killSummary"></p>
+        <div class="dialogActions">
+          <button value="cancel" type="submit">Cancel</button>
+          <button id="killTermButton" value="term" class="danger" type="submit">SIGTERM</button>
+          <button id="killForceButton" value="kill" class="danger strong" type="submit">Force kill</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
