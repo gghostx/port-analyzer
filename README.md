@@ -9,7 +9,7 @@ Port Analyzer turns that raw process data into a project-oriented dashboard.
 ## What It Helps With
 
 - See occupied TCP and UDP ports in one place.
-- Group running ports by app or project, such as `Rakshak-private`, Docker, Chrome, or macOS System.
+- Group running ports by app or projects, Docker, Chrome, or macOS System.
 - Understand what opened a port: parent app, command line, runtime, framework, PID, PPID, user, and working directory.
 - Open likely web ports directly in the browser.
 - Probe local HTTP services and show status/title when available.
@@ -59,8 +59,8 @@ For example, a process in:
 can be shown as:
 
 ```text
-App: Rakshak-private
-Service: ai_api
+App: <your-apps>
+Service: api
 Type: Backend
 Runtime: Python
 Framework: Uvicorn / FastAPI-ASGI
